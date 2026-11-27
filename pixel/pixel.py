@@ -330,13 +330,14 @@ def stats_html(days: int = 30, include_owner: bool = False) -> str:
     data = json.dumps(series).replace("</", "<\\/")
     return f"""<!doctype html><html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="http://100.79.128.60:5000/lab307/shell.js"></script>
 <title>Visite · borgateo.com</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>">
 <style>
 :root{{--bg:#f4f6fb;--bg2:#e8edf7;--surface:#ffffff;--border:rgba(30,50,90,.12);--text:#14203a;--text-2:#46536b;--text-3:#6b7891;
 --bar:#2f6fe0;--bar-soft:rgba(47,111,224,.14);--new:#2f6fe0;--ret:#0f8a5f;--me:#b45309;--radius:14px}}
-@media (prefers-color-scheme:dark){{:root{{--bg:#0a1224;--bg2:#131e3a;--surface:rgba(20,30,56,.72);--border:rgba(120,150,200,.16);
---text:#e8edf6;--text-2:#a8b3c8;--text-3:#7d89a3;--bar:#6ea8ff;--bar-soft:rgba(110,168,255,.16);--new:#6ea8ff;--ret:#4ade80;--me:#fbbf24}}}}
+:root[data-theme="dark"]{{--bg:#0a1224;--bg2:#131e3a;--surface:rgba(20,30,56,.72);--border:rgba(120,150,200,.16);
+--text:#e8edf6;--text-2:#a8b3c8;--text-3:#7d89a3;--bar:#6ea8ff;--bar-soft:rgba(110,168,255,.16);--new:#6ea8ff;--ret:#4ade80;--me:#fbbf24}}
 *{{box-sizing:border-box}}
 body{{margin:0;font:15px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);
 background:radial-gradient(1200px 600px at 10% -10%,var(--bg2),transparent),var(--bg);min-height:100vh}}
@@ -374,9 +375,8 @@ td,th{{padding:7px 8px;border-bottom:1px solid var(--border);white-space:nowrap}
 footer{{margin-top:22px;color:var(--text-3);font-size:.8rem}}
 @media (max-width:720px){{.kpis{{grid-template-columns:1fr 1fr}} .kpi-val{{font-size:1.5rem}}}}
 </style></head><body><div class="wrap">
-<a class="back" href="http://100.79.128.60:5000/">← Lab 307</a>
-<header><h1>📈 Visite borgateo.com<small>Contatore fatto in casa · IP troncati · niente cookie</small></h1>
-<div class="pills">{ranges}{toggle}</div></header>
+<lab307-bar icon="📈" heading="Visite blog"><span slot="meta">borgateo.com · contatore fatto in casa, IP troncati, niente cookie</span>
+<div slot="end" class="pills">{ranges}{toggle}</div></lab307-bar>
 <div class="kpis">{kpis}</div>
 <section class="card"><h2>Visite per giorno</h2><div class="chart" id="chart"><div class="tip" id="tip"></div></div></section>
 <div class="cols">

@@ -136,7 +136,8 @@ class Record(unittest.TestCase):
     def test_stats_page_renders(self):
         pixel.record({"p": "/"}, Headers({"user-agent": CHROME_MAC}), None)
         page = pixel.stats_html(30)
-        self.assertIn("Visite borgateo.com", page)
+        self.assertIn('<lab307-bar icon="📈" heading="Visite blog">', page)
+        self.assertIn("lab307/shell.js", page)
         self.assertIn('<span class="rk-label">/</span>', page)
         self.assertIn('"n": 1', page)  # today in the chart data
 
