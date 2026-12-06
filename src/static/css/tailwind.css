@@ -157,6 +157,18 @@ blockquote {
     border-color: #32394a;
 }
 
+/* Series box at the top of a post (front matter `series`), same surface as blockquotes */
+.series {
+    background-color: #242936;
+    border-color: #32394a;
+}
+.series-list {
+    @apply list-decimal pl-6;
+}
+.series-list li {
+    @apply pl-1;
+}
+
 /* Article images with grayscale effect */
 article img {
     @apply grayscale hover:grayscale-0 transition-all duration-300;

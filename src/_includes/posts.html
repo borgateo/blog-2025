@@ -18,6 +18,26 @@ prism: true
             {{ description }} &mdash; <time>{{ date | readableDate }}</time>
         </p>
     </div>
+
+    {% if series %}
+    {# Posts sharing `series` in front matter, in date order (collections are sorted by date). #}
+    {% set parts = [] %}
+    {% for p in collections.post %}{% if p.data.series == series %}{% set parts = (parts.push(p), parts) %}{% endif %}{% endfor %}
+    <nav class="series mb-10 p-4 rounded-lg border text-sm lg:text-base" aria-label="Serie">
+        <p class="mb-2 italic">
+            {% if language == "it" %}Questo post fa parte di una serie in {{ parts | length }} parti:{% else %}This post is part of a {{ parts | length }}-part series:{% endif %}
+        </p>
+        <ol class="series-list">
+            {% for p in parts %}
+            <li>
+                {% if p.url == page.url %}<strong>{{ p.data.title }}</strong>{% if language == "it" %} (stai leggendo questo){% else %} (you are here){% endif %}
+                {% else %}<a href="{{ p.url }}">{{ p.data.title }}</a>{% endif %}
+            </li>
+            {% endfor %}
+        </ol>
+    </nav>
+    {% endif %}
+
     <article class="prose-xl lg:prose-2xl mx-auto">
         {{ content | safe }}
     </article>

@@ -5,6 +5,9 @@ const lazyImagesPlugin = require('eleventy-plugin-lazyimages');
 const htmlmin = require("html-minifier-terser");
 
 module.exports = function (eleventyConfig) {
+  // Changes on every build: appended to the CSS URL, because /static/* is cached for a year (netlify.toml)
+  eleventyConfig.addGlobalData("build", Date.now().toString(36));
+
   // Disable automatic use of your .gitignore
   eleventyConfig.setUseGitIgnore(false);
 
