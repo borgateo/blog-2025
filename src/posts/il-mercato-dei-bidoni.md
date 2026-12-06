@@ -4,6 +4,8 @@ description: "Con un LLM un’app si fa in un pomeriggio, e chiunque può farne 
 date: 2026-11-19T13:28:00.000Z
 author: Matteo
 tags: featured
+cover: il-mercato-dei-bidoni.webp
+coverTitle: Io con il mio price tracker e il mio generatore di fatture
 language: it
 series: chi-accende-la-luce
 ---
@@ -22,7 +24,7 @@ Secondo me questa storia l’abbiamo già vista, con le parole al posto del codi
 | Crollano le barriere editoriali | Crollano le barriere tecniche |
 | Esplodono i contenuti | Esplodono le applicazioni |
 | Difficile distinguere l’informazione affidabile | Potrebbe diventare difficile distinguere il software affidabile |
-| La cosa scarsa è l’attenzione | La cosa scarsa potrebbe essere la fiducia |
+| La risorsa scarsa è l’attenzione | La risorsa scarsa potrebbe essere la fiducia |
 | Nuovi gatekeeper: algoritmi, piattaforme | Possibili nuovi gatekeeper: store, certificazioni, piattaforme gestite |
 | Il danno tipico è informativo | Il danno tipico è operativo |
 | Un contenuto si consuma e si dimentica | Un software si usa, si accumula e va mantenuto |

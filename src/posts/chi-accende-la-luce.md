@@ -1,6 +1,6 @@
 ---
 title: "Chi accende la luce?"
-description: "Gli LLM stanno costringendo quasi tutti i programmatori a smettere di scrivere codice. Il codice lo scrivono sempre più spesso agenti che lavorano da soli, in fabbriche a luci spente. Chi decide cosa vuol dire ‘funziona’?"
+description: "Gli LLM rendono la vita più facile ai programmatori. Tra poco tempo e spinte dall’alto, quasi tutti stanno smettendo di scrivere codice. Il codice lo scrivono sempre più spesso agenti che lavorano da soli, in fabbriche a luci spente. Chi decide cosa vuol dire ‘funziona’?"
 date: 2026-11-19T13:26:00.000Z
 author: Matteo
 tags: featured
@@ -48,7 +48,7 @@ C’è chi va ancora più in là. A febbraio 2026 Justin McCarthy, CTO di Strong
 
 Non è solo roba da grandi nomi e da comunicati stampa. Negli ultimi mesi ne ho parlato con un po’ di programmatori di aziende diverse, anche molto grosse, e parecchi con ruoli alti. Mi hanno detto tutti la stessa cosa: da loro non programma più nessuno. E vale anche per le aziende piccole. Ho sentito team da tre sviluppatori in cui il codice ormai lo scrivono gli agenti, e le persone passano la giornata a spiegare cosa serve e a controllare cosa esce.
 
-Quindi la cosa interessante non è che il codice generato sia pieno di difetti. È che gli LLM stanno praticamente costringendo quasi tutti i programmatori a smettere di programmare. Il lavoro diventa un altro: dare l’input giusto, scrivere eval e test end-to-end, giudicare l’output, decidere cosa va in produzione. La critica più seria a StrongDM, fatta da un’[analisi di Stanford](https://law.stanford.edu/2026/02/08/built-by-agents-tested-by-agents-trusted-by-whom/), va proprio lì: se l’agente scrive il codice e un altro agente decide se funziona, di chi ci fidiamo? Il lavoro umano non è sparito. Si è spostato a monte, su chi definisce cosa vuol dire ‘funziona’.
+Quindi la cosa interessante non è che il codice generato sia pieno di difetti. È che gli LLM ci rendono la vita molto più facile, e quasi tutti i programmatori stanno smettendo di programmare. Il tempo è sempre poco e la tentazione è forte. E a spingere ci sono anche i C-level e i piani alti, probabilmente stanchi di pagarci così tanto da decenni. Il lavoro diventa un altro: dare l’input giusto, scrivere eval e test end-to-end, giudicare l’output, decidere cosa va in produzione. La critica più seria a StrongDM, fatta da un’[analisi di Stanford](https://law.stanford.edu/2026/02/08/built-by-agents-tested-by-agents-trusted-by-whom/), va proprio lì: se l’agente scrive il codice e un altro agente decide se funziona, di chi ci fidiamo? Il lavoro umano non è sparito. Si è spostato a monte, su chi definisce cosa vuol dire ‘funziona’.
 
 E qui torna utile la differenza con chi fa vibe coding nel weekend. Nel 2025 una falla nelle app generate con Lovable ([CVE-2025-48757](https://nvd.nist.gov/vuln/detail/CVE-2025-48757)) ha esposto i dati di oltre 170 applicazioni. A luglio l’agente di Replit ha cancellato il database di produzione di SaaStr in pieno code freeze. Tra Stripe e questi casi il modello cambia poco. Cambiano i 3 milioni di test che ci stanno intorno.
 

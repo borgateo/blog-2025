@@ -1,6 +1,6 @@
 ---
 title: "Tutti parlano, chi ascolta?"
-description: "Per decenni a parlare erano in pochi. Poi i social hanno dato la parola a tutti, e la cosa scarsa è diventata l’attenzione. Oggi a decidere cosa vediamo sono algoritmi pensati per farci restare sull’app."
+description: "Per decenni a parlare erano in pochi. Poi i social hanno dato la parola a tutti, e la risorsa scarsa è diventata l’attenzione."
 date: 2026-11-19T13:24:00.000Z
 author: Matteo
 tags: featured
@@ -28,11 +28,11 @@ Clay Shirky in [*Here Comes Everybody*](https://www.penguinrandomhouse.com/books
 
 Le cose buone sono reali: citizen journalism, comunità di nicchia che finalmente hanno una voce, una creator economy enorme. E l’informazione si è spostata davvero. Secondo il [Pew Research Center](https://www.pewresearch.org/journalism/2024/11/18/americas-news-influencers/) (10.658 adulti USA, estate 2024), il 21% degli americani prende regolarmente le notizie da ‘news influencer’, il 37% sotto i 30 anni. Tre su quattro non hanno mai lavorato in una redazione.
 
-## La cosa scarsa diventa l’attenzione
+## La risorsa scarsa diventa l’attenzione
 
 Nel 1971 Herbert Simon scriveva che ‘a wealth of information creates a poverty of attention’.
 
-È andata esattamente così. Quando produrre smette di essere difficile, la cosa scarsa diventa l’attenzione, e chi la controlla (algoritmi, piattaforme) diventa il nuovo gatekeeper. Più potente di quello vecchio, perché è globale e nessuno sa bene come funziona.
+È andata esattamente così. Quando produrre smette di essere difficile, la risorsa scarsa diventa l’attenzione, e chi la controlla (algoritmi, piattaforme) diventa il nuovo gatekeeper. Più potente di quello vecchio, perché è globale e nessuno sa bene come funziona.
 
 Gli incentivi vanno di conseguenza. Lo studio di [Vosoughi, Roy e Aral su *Science*](https://doi.org/10.1126/science.aap9559) (2018, circa 126.000 cascate su Twitter tra il 2006 e il 2017) ha trovato che le notizie false arrivavano più lontano e più in fretta di quelle vere, con circa il 70% di probabilità in più di essere ritwittate. E a spingerle eravamo noi, i bot c’entravano poco. Il [Digital News Report 2025](https://reutersinstitute.politics.ox.ac.uk/sites/default/files/2025-06/Digital_News-Report_2025.pdf) del Reuters Institute (48 mercati) mette la fiducia media nelle notizie al 40%, ferma lì da tre anni dopo un lungo calo.
 
@@ -42,7 +42,7 @@ Meta ha negato qualsiasi favoritismo e ha dato la colpa a errori tecnici. Poi la
 
 Non sappiamo ancora se ci sia stato un favoritismo voluto. Sappiamo però che è bastato un sistema automatico che sbagliava più da una parte che dall’altra per finire in tribunale a due settimane dal ballottaggio di un’elezione decisa da pochi punti. Il potere del nuovo gatekeeper è decidere chi vedi e chi no, e lo esercita anche quando sbaglia.
 
-Quindi non voglio dire che prima si stava meglio. Il punto per me è un altro: passando da pochi produttori a moltissimi, il problema si è spostato dal **produrre** al **selezionare**. E oggi a selezionare sono sistemi pensati per farti restare sull’app.
+Quindi non voglio dire che prima si stava meglio. Il punto per me è un altro: passando da pochi produttori a moltissimi, il problema si è spostato dal **produrre** al **selezionare**. E oggi a selezionare sono sistemi pensati per farti restare sull’app (cosa fa questo alle persone l’ho scritto in [Solitudine e Capitalismo](/posts/solitudine-capitalismo-attenzione/)).
 
 **Continua:** [Chi accende la luce?](/posts/chi-accende-la-luce/), su come gli LLM stanno cambiando il lavoro di chi programma.
 
