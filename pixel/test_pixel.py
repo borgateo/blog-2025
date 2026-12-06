@@ -111,13 +111,51 @@ class Record(unittest.TestCase):
         self.assertFalse(pixel.record({"p": "/"}, Headers({"sec-gpc": "1"}), None))
         self.assertEqual(self.rows(), [])
 
-    def test_only_netlify_proxied_hits_when_site_id_set(self):
-        pixel.NETLIFY_SITE_ID = "site-123"
+    def test_only_netlify_proxied_hits_and_site_from_netlify_id(self):
+        saved = pixel.SITES
+        pixel.SITES = {"borgateo.com": "id-blog", "matteoborgato.com": "id-pro"}
         try:
-            self.assertFalse(pixel.record({"p": "/"}, Headers({"user-agent": CHROME_MAC}), None))
-            self.assertTrue(pixel.record({"p": "/"}, Headers({"user-agent": CHROME_MAC, "x-nf-site-id": "site-123"}), None))
+            ua = {"user-agent": CHROME_MAC}
+            self.assertFalse(pixel.record({"p": "/"}, Headers(ua), None))  # direct call to the Funnel
+            self.assertFalse(pixel.record({"p": "/"}, Headers({**ua, "x-nf-site-id": "id-other"}), None))
+            self.assertTrue(pixel.record({"p": "/a/"}, Headers({**ua, "x-nf-site-id": "id-blog"}), None))
+            # the page cannot pick the site: `s` is ignored when Netlify IDs are configured
+            self.assertTrue(pixel.record({"p": "/b/", "s": "borgateo.com"}, Headers({**ua, "x-nf-site-id": "id-pro"}), None))
+            with pixel.db() as conn:
+                got = conn.execute("SELECT site, path FROM hits ORDER BY id").fetchall()
+            self.assertEqual(got, [("borgateo.com", "/a/"), ("matteoborgato.com", "/b/")])
         finally:
-            pixel.NETLIFY_SITE_ID = ""
+            pixel.SITES = saved
+
+    def test_parse_sites(self):
+        self.assertEqual(pixel.parse_sites("borgateo.com=a, matteoborgato.com=b"),
+                         {"borgateo.com": "a", "matteoborgato.com": "b"})
+        self.assertEqual(pixel.parse_sites("", "legacy"), {"borgateo.com": "legacy"})
+
+    def test_referrer_from_the_other_blog_is_kept(self):
+        self.assertIsNone(pixel.clean_referrer("https://www.matteoborgato.com/x", "matteoborgato.com"))
+        self.assertEqual(pixel.clean_referrer("https://borgateo.com/", "matteoborgato.com"), "borgateo.com")
+
+    def test_stats_filter_by_site(self):
+        saved = pixel.SITES
+        pixel.SITES = {"borgateo.com": "", "matteoborgato.com": ""}
+        try:
+            h = Headers({"user-agent": CHROME_MAC})
+            pixel.record({"p": "/solo-blog/", "s": "borgateo.com"}, h, None)
+            pixel.record({"p": "/solo-pro/", "s": "matteoborgato.com"}, h, None)
+            everything = pixel.stats_html(7)
+            self.assertIn("/solo-blog/", everything)
+            self.assertIn("matteoborgato.com/solo-pro/", everything)
+            self.assertIn("Tutti i siti", everything)
+            pro = pixel.stats_html(7, site="matteoborgato.com")
+            self.assertIn("/solo-pro/", pro)
+            self.assertNotIn("/solo-blog/", pro)
+            self.assertIn("site=matteoborgato.com", pro)  # range links keep the filter
+            summary = pixel.summary_json()
+            self.assertEqual(summary["sites"], {"borgateo.com": 1, "matteoborgato.com": 1})
+            self.assertIn(["matteoborgato.com/solo-pro/", 1], summary["top"])
+        finally:
+            pixel.SITES = saved
 
     def test_invalid_path_ignored(self):
         self.assertFalse(pixel.record({"p": "javascript:alert(1)"}, Headers({}), None))
@@ -130,7 +168,8 @@ class Record(unittest.TestCase):
             conn.execute("INSERT INTO hits (ts, day, path) VALUES ('2026-11-18T00:00:00Z', '2026-11-18', '/b')")
             removed = pixel.apply_retention(conn, today=dt.date(2026, 11, 19))
             self.assertEqual(removed, 3)
-            self.assertEqual(conn.execute("SELECT day, path, views, owner_views FROM daily_totals").fetchall(), [(old, "/a", 2, 1)])
+            self.assertEqual(conn.execute("SELECT site, day, path, views, owner_views FROM daily_totals").fetchall(),
+                             [("borgateo.com", old, "/a", 2, 1)])
             self.assertEqual(conn.execute("SELECT COUNT(*) FROM hits").fetchone()[0], 1)
 
     def test_stats_page_renders(self):
@@ -149,6 +188,34 @@ class Record(unittest.TestCase):
         page = pixel.stats_html(7)
         self.assertNotIn("<img src=x>", page)
         self.assertIn("&lt;img src=x&gt;", page)
+
+
+class Migration(unittest.TestCase):
+    def test_single_site_database_is_upgraded(self):
+        import sqlite3
+        saved = pixel.DB_PATH
+        pixel.DB_PATH = Path(tempfile.mkdtemp(prefix="pixel-migrate-")) / "pixel.sqlite3"
+        try:
+            old = sqlite3.connect(pixel.DB_PATH)
+            old.executescript("""
+                CREATE TABLE hits (id INTEGER PRIMARY KEY, ts TEXT NOT NULL, day TEXT NOT NULL, path TEXT NOT NULL,
+                    referrer TEXT, browser TEXT, device TEXT, is_bot INTEGER NOT NULL DEFAULT 0,
+                    is_return INTEGER NOT NULL DEFAULT 0, is_owner INTEGER NOT NULL DEFAULT 0,
+                    ip_trunc TEXT, country TEXT, asn INTEGER, as_org TEXT);
+                CREATE TABLE daily_totals (day TEXT NOT NULL, path TEXT NOT NULL, views INTEGER NOT NULL,
+                    owner_views INTEGER NOT NULL, PRIMARY KEY (day, path));
+                INSERT INTO hits (ts, day, path) VALUES ('2026-11-20T10:00:00Z', '2026-11-20', '/vecchio/');
+                INSERT INTO daily_totals VALUES ('2025-10-01', '/', 7, 1);
+            """)
+            old.commit()
+            old.close()
+            with pixel.db() as conn:
+                self.assertEqual(conn.execute("SELECT site, path FROM hits").fetchall(), [("borgateo.com", "/vecchio/")])
+                self.assertEqual(conn.execute("SELECT * FROM daily_totals").fetchall(), [("borgateo.com", "2025-10-01", "/", 7, 1)])
+            with pixel.db() as conn:  # second open is a no-op
+                self.assertEqual(conn.execute("SELECT COUNT(*) FROM daily_totals").fetchone()[0], 1)
+        finally:
+            pixel.DB_PATH = saved
 
 
 if __name__ == "__main__":
