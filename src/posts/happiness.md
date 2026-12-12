@@ -29,9 +29,9 @@ Factories and construction sites left a mark. Great people, tough work. Enough t
 
 **December 27, 2007. Freezing.**
 
-I defend my thesis. Professor Sperduti declares me “Doctor of Mathematics and Computer Science.” Applause, hugs, the whole scene. Then...reality.
+I defend my thesis. Professor Sperduti declares me a Doctor of Mathematics and Computer Science. Applause, hugs, the whole scene. Then...reality.
 
-Job hunting isn’t hard. A few weeks later I’m a junior dev at a B2PA consultancy in Padua. Contract? **Metalworker.** Because Italy still hadn’t figured out what a software developer is.
+Job hunting isn’t hard. A few weeks later I’m a junior dev at a B2PA consultancy in Padua. The contract says **metalworker**, because Italy still hadn’t figured out what a software developer is.
 
 > **Permanent contract** with **3-year apprenticeship**. <br/>
 > **Salary:** €948 net/month.
@@ -42,11 +42,11 @@ I knew I was green. I wasn’t expecting money showers. And hey, none of my uni 
 
 ## A Decent Paycheck Can Wait 💔
 
-Two years later, with “seniority,” I’m at **€1,049**. The “shortened” apprenticeship? Magically “maturing” till the end. They “can’t afford” a full salary but will gladly pocket incentives. **Win-win**—just not for me.
+Two years later, with “seniority,” I’m at **€1,049**. The “shortened” apprenticeship is now “maturing” all the way to the end. They “can’t afford” a full salary but will gladly pocket incentives. **Win-win**—just not for me.
 
-Work felt like a straitjacket. Projects? _Anaesthetic_. Time to bail.
+Work felt like a straitjacket and the projects were _anaesthetic_. Time to bail.
 
-I interview everywhere. The offers? **+€100–€150/month**. Switching for crumbs? Meh.
+I interview everywhere. The best offers are **€100–€150 more a month**, not enough to make me move.
 
 The only perk: a **silky work-life balance** and **near-zero pressure**. Most people would be thrilled. _I’m not most people_. I’m young. I want more.
 
@@ -72,7 +72,7 @@ Solution: get good. **Fast**.
 
 Years of school and I can’t form a thought. _Classic._
 
-I dust off high school books, raid my girlfriend’s uni materials, and find my dad’s cassette course. I loop it in the garden shed like a monk. My sidekick? **Google Translate**. We laughed, we cried, we invented new grammar.
+I dust off high school books, raid my girlfriend’s uni materials, and find my dad’s cassette course. I loop it in the garden shed like a monk, with **Google Translate** open for everything else, often inventing grammar along the way.
 
 <figure>
   <img
@@ -100,13 +100,7 @@ A week of remote trials later, contract lands:
 
 > **Fixed-term:** 1 year.<br/>**Salary:** €2,249 net/month.
 
-My brain:
-
-- **Dead-end job?** Who cares.
-- **International adventure?** Yes.
-- **English upgrade?** Finally.
-- **CV boost?** Needed.
-- **Money?** At last.
+My job was going nowhere, so leaving it cost me nothing. In exchange I'd live abroad, finally learn English, put something real on my CV and earn more than twice as much.
 
 **I quit on the spot.** Netherlands, _hier ik kom!_
 
@@ -124,7 +118,7 @@ I’d never been to the Netherlands. **July 31, 2011:** I land, ready for a year
 
 <div align="center">❉</div>
 
-The honeymoon ends fast. The first months? **Brutal.** I barely understood anything. New culture, new habits, new colds. I was a fish on a bicycle.
+The honeymoon ends fast. The first months are **brutal**: I barely understood anything. New culture, new habits, new colds. I was a fish on a bicycle.
 
 <div class="grid gap-7 lg:grid-flow-col grid-flow-row grid-col-2">
   <img class="mx-auto my-0 py-0" src="/static/img/adam-min.jpg" title="Frozen Herengracht Canal, Amsterdam — Netherlands (2012)" />
